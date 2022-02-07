@@ -55,3 +55,29 @@ services are provided with the URL of which services. If a service has the URL
 of another, that means that that service can communicate with, and thus
 leverage the functionality exposed by, that other service. Note that this
 relationship is unidirectional.
+
+Communication between services is done over HTTP. See the
+[cc_backend_lib](BackendLibrary) article for a description of the backend
+library that helps facilitate this communcation.
+
+# CC Admin
+
+In addition to the user-facing set of services that is described above, another
+set of services is used to provide admin functionality, such as for sending
+emails and monitoring usage. This set of services is described using 
+[Ansible](https://www.ansible.com/),
+which facilitates easy and predictable deployment. The description can be found
+in 
+[this repository](https://github.com/prio-data/conflict_cartographer_deployments).
+
+A big advantage to using Ansible is that the code contained in this repository
+gives a full description of the systems requirements needed to run the CC Admin
+services, including setting up Nginx with HTTP basic auth, installing the
+correct version(s) of various packages, and setting up communication with
+relevant Azure resources. 
+
+# Azure
+
+Conflict Cartographer uses Azure products hosting (VMs), Docker image
+registries (Azure ACR), secrets management (Azure Key Vault), managed Postgres
+(Azure Database for PostgreSQL) and blob storage (Azure Blob Storage).
